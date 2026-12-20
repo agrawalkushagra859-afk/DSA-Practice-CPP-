@@ -1,0 +1,336 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main(){
+    int n;
+    cin>>n;
+    int arr[n];
+    for(int i=0;i<n;i++){
+        cin>>arr[i];
+    }
+
+    //two sum problem(always check to not add up the same index)
+
+    //brute force
+    //TC=O(n*n)
+    int twosum,twosumcnt=0;
+    cin>>twosum;
+    for(int i=0;i<n;i++){
+        for(int j=0;j<n;j++){
+            if(i==j) continue;
+            if(twosum==arr[i]+arr[j]){
+                cout<<"Yes Present";
+                cout<<"Indices are"<<i<<"and"<<j;
+                twosumcnt=1;
+            }
+        }
+        if(twosumcnt==0) cout<<"Not found";
+    }
+
+    //better(**************use hashmap dont use inner loop as it will still result in TC of O(n*n)**********)
+    //TC=O(n*logn)
+    //.end() condition in if checks if the key exist and the iterator doesnt reached at the end of the map
+    map<int,int> twosummap;
+    for(int i=0;i<n;i++){
+        twosummap[arr[i]]=i;
+    }
+    for(int i=0;i<n;i++){
+        int needed=twosum-arr[i];
+        if(twosummap.find(needed)!=twosummap.end() && twosummap[needed]!=i){
+            cout << i << " " << twosummap[needed] << " are two indices which will yield the given sum";
+        }
+    }
+
+    //optimal(use two pointer approach)
+    //TC=O(n)+O(nlogn)
+    int left=0,right=n-1;
+    sort(arr,arr+n);
+    while(left<right){
+        int sum=arr[left]+arr[right];
+        if(sum==twosum){
+            cout<<"Yes";
+            break;
+        }
+        else if(sum<twosum) left++;
+        else right--;
+    }
+
+    //sort an array but it only contains 0,s 1,s and 2,s
+    //brute force(use any sorting method)
+    //TC=O(n*n)
+     
+    for(int i=0;i<=n-1;i++){
+        int j=i;
+        while(j>0 && arr[j]<arr[j-1]){
+            int tempor=arr[j-1];
+            arr[j-1]=arr[j];
+            arr[j]=tempor;
+            j--;
+        }
+    }
+    for(int i=0;i<n;i++){
+        cout<<arr[i];
+    }
+
+    //better(keep three cnt for 0,1,2 and then in sorted array assign those)
+    //TC=O(2n)
+    int cnt0,cnt1,cnt2;
+    for(int i=0;i<n;i++){
+        if(arr[i]==0) cnt0++;
+        else if(arr[i]==1) cnt1++;
+        else cnt2++;
+    }
+    for(int i=0;i<cnt0;i++){
+        arr[i]=0;
+    }
+    for(int i=0;i<cnt1;i++){
+        arr[i]=1;
+    }
+    for(int i=0;i<cnt2;i++){
+        arr[i]=2;
+    }
+
+    //optimal(*****************Dutch National Flag Algorithm***************)
+    //TC=O(n)
+    int low=0,mid=0,high=n-1;
+    while(mid<high){
+        if(arr[mid]==0){
+            swap(arr[low],arr[mid]);
+            low++;
+            mid++;
+        }
+        else if(arr[mid]==1){
+            mid++;
+        }
+        else{
+            swap(arr[mid],arr[high]);
+            high--;
+        }
+    }
+    
+
+    //Find an element that appears >n/2 times
+    //TC=O(n*n)
+    for(int i=0;i<n;i++){
+        int cnt=0;
+        for(int j=0;j<n;j++){
+            if(arr[i]==arr[j]){
+            cnt++;
+        }
+        if(cnt>=n/2) cout<<arr[i];
+    }
+
+    //use hashing(map as array willnt allow us to search negative and big nos like 10^9 and result in much more SC whereas unordered map hasnt any of this problem)
+    //TC=O(n) worst case=O(n*n)
+    unordered_map<int,int> mapp;
+    for(int i=0;i<n;i++){
+        mapp[arr[i]]+=1;
+    }
+    for(auto it:mapp){
+        if(it.second>n/2){
+            cout<<it.first<<"is the element in array with >n/2 occurence";
+        }
+    }
+
+    //Optimal(****************Moore's voting Algorithm**********)
+    //TC=O(2N) SC=O(1)
+    int el,cnt2=0;
+    for(int i=0;i<n;i++){
+        if(cnt==0){
+            el=arr[i];
+            cnt=1;
+        }
+        else if(el==arr[i]){
+            cnt++;
+        }
+        else{
+            cnt--;
+        }
+    }
+    int cnt1=0;
+    for(int i=0;i<n;i++){
+        if(arr[i]==el) cnt1++;
+    }
+    if(cnt1>n/2) el;
+
+
+    //Subarray with max sum
+
+    //brute force TC=O(n*n*n)
+    int subarrsum=INT_MIN;
+    for(int i=0;i<n;i++){
+        for(int j=i;j<n;j++){
+            int currsum=0;
+            for(int k=i;k<j;k++){
+                currsum=currsum+arr[k];
+                subarrsum=max(subarrsum,currsum);
+            }
+        }
+    }
+    cout<<subarrsum;
+
+    //better TC=O(n*n)  SC=O(1)
+    for(int i=0;i<n;i++){
+        int currsum=0;
+        for(int j=i;j<n;j++){
+            currsum = currsum+arr[j];
+            subarrsum=max(subarrsum,currsum);
+        }
+    }
+    cout<<subarrsum;
+
+    //Optimal(************Kadanes Algorithm**************)
+    //TC=O(N) SC=O(1)
+    int sum=INT_MIN;
+    for(int i=0;i<n;i++){
+        subarrsum+=arr[i];
+
+        if(subarrsum<sum){
+            subarrsum=sum;
+        }
+
+        if(sum<0) sum=0;
+
+        if(subarrsum<0) subarrsum=0;//will include the empty subarray if all are negatives in an array 
+    }
+    cout<<subarrsum;
+
+    
+    //Best time to buy and sell stocks
+    //TC=O(N)
+    int mini=arr[0],profit=0;
+    for(int i=0;i<n;i++){
+        int cost=arr[i]-mini;
+        profit=max(profit,cost);
+        mini=min(arr[i],mini);
+    }
+    cout<<profit;
+
+
+    //arrange the Positive and negative elements by sign
+    //Ex:[+a,+b,+c,+d,-a,-a,-b,-c]=[+a,-a,+b,-b,+c,-c,+d,-d]
+
+    //brute force(make two arrays positives and negatives and place every element to it)   
+    //TC=O(n)+O(n/2) SC=O(n)
+    //use list for variable size and if u use array use n/2 size but there indexing wont work for i loop 
+    list<int> positives,negatives;
+    for(int i=0;i<n;i++){
+        if(arr[i]>0) positives.push_back(arr[i]);
+        else negatives.push_back(arr[i]);
+    }
+    for(int i=0;i<n/2;i++){
+        arr[2*i]=positives.front();
+        positives.pop_front();
+        arr[2*i+1]=negatives.front();
+        negatives.pop_front();
+    }
+
+    //Optimal(put two pointers pos(even) and neg(odd) and traverse in array if pos found place at pos in ans array ang pos+2 similarly for neg)
+    //TC=O(n),SC=O(n)
+    int ans[n];
+    int pos=0,neg=1;
+    for(int i=0;i<n;i++){
+        if(arr[i]>0){
+            ans[pos]=arr[i];
+            pos+=2;
+        }
+        else{
+            ans[neg]=arr[i];
+            neg+=2;
+        }
+    }
+
+    //but what if negatives and positives are not equal then WAP that adds the rest of nos at end in same order
+    //TC=O(2N)
+    int ps=positives.size();
+    int ng=negatives.size();
+    if(ps>ng){
+        for(int i=0;i<ng;i++){
+            arr[2*i]=positives.front();
+            positives.pop_front();
+            arr[2*i+1]=negatives.front();
+            negatives.pop_front();
+        }
+        int index1=negatives.size()*2;
+        for(int i=ng;i<ps;i++){
+            arr[index1]=positives.front();
+            positives.pop_front();
+            index1++;
+        }
+    }
+    else{
+        for(int i=0;i<ps;i++){
+            arr[2*i]=positives.front();
+            positives.pop_front();
+            arr[2*i+1]=negatives.front();
+            negatives.pop_front();
+        }
+        int index=positives.size()*2;
+        for(int i=ps;i<ng;i++){
+            arr[index]=negatives.front();
+            negatives.pop_front();
+            index++;
+        }
+    }
+
+
+
+    //next permutation
+
+    //brute force(use recursion to produce all permutation and return the one whos just greater than the array permautation)
+    //TC=O()
+
+    //make a list and use the next_permutation() function
+    list<int> nextpermutation={1,2,0,0,5,6};
+    next_permutation(nextpermutation.begin(),nextpermutation.end());
+    
+    //optimal
+    //TC=O(3n)
+    int index=-1;
+    for(int i=n/2;i>=0;i--){
+        if(arr[i]<arr[i+1]){
+            index=i;
+            break;
+        }
+    }
+    if(index==-1) reverse(arr,arr+n);
+    for(int i=n-2;i>index;i--){
+        if(arr[i]>arr[index]){
+            swap(arr[i],arr[index]);
+            break;
+        }
+    }
+
+
+
+
+    //Leaders in array(find the elements which have all small elements in right)
+
+    //brute force TC=O(n*n)
+    for(int i=0;i<n;i++){
+        int rightcnt=0;
+        for(int j=i+1;j<n;j++){
+            if(arr[i]<arr[j]){
+                rightcnt+=1;
+                break;
+            }
+        }
+        if(rightcnt==0) cout<<arr[i]<<endl;
+    }
+    
+    //optimal TC=O(N) SC=O(N) but SC is only for returning answer
+    vector<int> answer;
+    int maxi=INT_MIN;
+    for(int i=n;i>0;i--){
+        if(arr[i]>maxi){
+            answer.push_back(arr[i]);
+        }
+        maxi=max(maxi,arr[i]);
+    }
+
+
+
+    //Longest consecutive sequence(an array contains consecutive numbers till which number, no need it to be next to others, the elements must be in array)
+    //Brute force TC=O()
+
+}
