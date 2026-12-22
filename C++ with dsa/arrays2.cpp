@@ -333,4 +333,53 @@ int main(){
     //Longest consecutive sequence(an array contains consecutive numbers till which number, no need it to be next to others, the elements must be in array)
     //Brute force TC=O()
 
+    //Brute force TC=O(n*n)
+    vector<int> longestconsecutivesequesnce;
+    int longest=-1;
+    for(int i=0;i<n;i++){
+        int x=longestconsecutivesequesnce[i];
+        int cnt=1;
+        while(ls(longestconsecutivesequesnce,x+1)==true){
+            x=x+1;
+            cnt=cnt+1;
+        }
+        longest=max(longest,cnt);
+    }
+
+    //Better TC=O(nlogn)
+    sort(arr, arr + n);
+    int longest2 = 0, longestcnt2 = 0, last_smaller = INT_MIN;
+    for (int i = 0; i < n; i++) {
+        if (arr[i] - 1 == last_smaller) {
+            longestcnt2++;
+            last_smaller = arr[i];
+        } 
+        else if (arr[i] != last_smaller) {
+            longestcnt2 = 1;
+            last_smaller = arr[i];
+        }
+        longest2 = max(longest2, longestcnt2);
+    }
+
+
+    //Optimal  TC=O(3N)  SC=O(N)
+    cnt=0;
+    int x=0;
+    int longest3=1;
+    unordered_set<int> st;
+    for(int i=0;i<n;i++){
+        st.insert(arr[i]);
+    }
+    for(auto it:st){
+        if(st.find(it-1)==st.end()){
+            int cnt=1;
+            int x=it;
+            while(st.find(x+1)!=st.end()){
+                x=x+1;
+                cnt=cnt+1;
+            }
+            longest=max(longest,cnt);
+        }
+    }
+
 }
