@@ -2,17 +2,17 @@
 using namespace std;
 const int maxi=100;
 
-void markRow(int i, int m, int arr2[][maxi]) {
+void markRow(int i, int m, int matrix[][maxi]) {
     for (int j = 0; j < m; j++) {
-        if (arr2[i][j] != 0) {
-            arr2[i][j] = -1;
+        if (matrix[i][j] != 0) {
+            matrix[i][j] = -1;
         }
     }
 }
-void markCol(int j, int n, int arr2[][maxi]) {
+void markCol(int j, int n, int matrix[][maxi]) {
     for (int i = 0; i < n; i++) {
-        if (arr2[i][j] != 0) {
-            arr2[i][j] = -1;
+        if (matrix[i][j] != 0) {
+            matrix[i][j] = -1;
         }
     }
 }
@@ -20,10 +20,10 @@ void markCol(int j, int n, int arr2[][maxi]) {
 int main(){
     int rows,columns;
     cin>>rows,columns;
-    int arr2[maxi][maxi];
+    int matrix[maxi][maxi];
     for(int i=0;i<rows;i++){
         for(int j;j<columns;j++){
-            cin>>arr2[i][j];
+            cin>>matrix[i][j];
         }
     }
 
@@ -32,9 +32,9 @@ int main(){
     //Brute force TC=O(n*m)*(n+m)+(n*m) somewhat equals to O(n*m)^3
     for(int i=0;i<rows;i++){
         for(int j;j<columns;j++){
-            if(arr2[i][j]==0){
-                markRow(rows,columns,arr2);
-                markCol(rows,columns,arr2);
+            if(matrix[i][j]==0){
+                markRow(rows,columns,matrix);
+                markCol(rows,columns,matrix);
             }
         }
     }
@@ -45,7 +45,7 @@ int main(){
     int col[columns]={0};
     for(int i=0;i<rows;i++){
         for(int j;j<columns;j++){
-            if(arr2[i][j]==0){
+            if(matrix[i][j]==0){
                 row[i]=1;
                 col[i]=1;
             }
@@ -54,7 +54,7 @@ int main(){
     for(int i=0;i<rows;i++){
         for(int j;j<columns;j++){
             if(col[j]||row[i]==0){
-                arr2[i][j]=0;
+                matrix[i][j]=0;
             }
         }
     }
@@ -64,10 +64,10 @@ int main(){
     int col0=1;
     for(int i=0;i<rows;i++){
         for(int j=0;j<columns;j++){
-            if(arr2[i][j]==0){
-                arr2[i][0]=0;
+            if(matrix[i][j]==0){
+                matrix[i][0]=0;
                 if(j!=0){
-                    arr2[0][j]=0;
+                    matrix[0][j]=0;
                 }
                 else{
                     col0=0;
@@ -77,24 +77,61 @@ int main(){
     }
     for(int i=1;i<rows;i++){
         for(int j=0;j<columns;j++){
-            if(arr2[i][j]!=0){
-                if(arr2[i][0]||arr2[0][j]==0){
-                    arr2[i][j]=0;
+            if(matrix[i][j]!=0){
+                if(matrix[i][0]||matrix[0][j]==0){
+                    matrix[i][j]=0;
                 }
             }
         }
     }
-    if(arr2[0][0]==0){
+    if(matrix[0][0]==0){
         for(int j=0;j<columns;j++){
-            arr2[0][j]=0;
+            matrix[0][j]=0;
         }
     }
     if(col0==0){
-        for(int i=0;i<rows;i++) arr2[i][0]=0;
+        for(int i=0;i<rows;i++) matrix[i][0]=0;
     }
 
 
 
-    //Rotate Matrix by 90 degrees
+    //Rotate Matrix by 90 degrees (**********take in consideration this code is only if row==columns*********)
+
+    if(rows==columns){
+        //Brute force TC=O(n*m) SC=O(n*m)
+        int rotatedmatrix[rows][columns];
+        for(int i=0;i<rows;i++){
+            for(int j=0;j<columns;j++){
+                rotatedmatrix[i][j]=matrix[j][rows-1-i];//rotates the matrix counter clockwise
+                rotatedmatrix[j][rows-1-i]=matrix[i][j];//rotates the matrix clockwise
+            }
+        }
+
+        //optimal SC=O(1) no extra space
+        //here also we try to optimise SC,as min TC is being used in case of traversing a 2D array
+        //First take tanspose of the matrix and then reverse every row
+        //org mat         transpose        every row reversed
+        //[1,2,3]         [1,4,7]          [7,4,1]
+        //[4,5,6]  -----> [2,5,8]  ----->  [8,5,2]
+        //[7,8,9]         [3,6,9]          [9,6,3]
+        for(int i=0;i<rows;i++){
+            for(int j=i+1;j<columns;j++){
+                //taking loop from i+1 dont rotates the 
+                swap(matrix[i][j],matrix[j][i]);
+            }
+        }
+
+        for (int i = 0; i < rows; i++) {
+            int left = 0, right = rows - 1;
+            while (left < right) {
+                swap(matrix[i][left], matrix[i][right]);
+                left++;
+                right--;
+            }
+        }
+    }
+    else{
+        cout<<"input a matrix where row is equal to columns";
+    }
     
 }
