@@ -133,5 +133,34 @@ int main(){
     else{
         cout<<"input a matrix where row is equal to columns";
     }
-    
+
+
+
+    //Traverse in a marix in Spiral Manner
+    //no other solution only a single solution
+    //assume the matrix as a rectangle where every ro of matrix is one side of rectangle and we move on the rectangle keeping 4 pointers top left right bottom
+    //TC=O(n*n)
+    int top=0,left=0,right=columns-1,bottom=rows-1;
+    while(top<=bottom && left<=right){
+        for(int i=left;i<=right;i++){
+            cout<<matrix[top][i];
+        }
+        top++;
+        for(int i=top;i<=bottom;i++){
+            cout<<matrix[i][right];
+        }
+        right--;
+        if(top<=bottom){
+            for(int i=right;i>=left;i--){
+                cout<<matrix[bottom][i];
+            }
+            bottom--;
+        }
+        if(left<=right){
+            for(int i=bottom;i>=top;i--){
+                cout<<matrix[i][left];
+            }
+            left++;
+        }
+    }
 }
