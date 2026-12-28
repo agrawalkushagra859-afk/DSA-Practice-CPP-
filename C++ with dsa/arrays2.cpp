@@ -410,5 +410,39 @@ int main(){
         cnt+=mpp[remove];
         mpp[presum]+=1;
     }
+        
+
+    //Write a code to find the element in an array that appears >n/3 times
+
+    //brute force(use two loops and keep a counter)
+    //TC=O(n*n) 
+    vector <int> findele;
+    cnt=0;
+    for(int i=0;i<n;i++){
+        for(int j=i;j<n;j++){
+            if (arr[i]==arr[j]){
+                cnt++;
+            }
+            if (cnt>n/3 && find(findele.begin(), findele.end(), arr[i])==findele.end()){
+                findele.push_back(arr[i]);
+                cout<<arr[i];
+                break;
+            }
+        }
+        cnt=0;
+    }
+
+    //better(use hash map)
+    //TC=O(n) SC=O(N)
+    findele.clear();
+    unordered_map<int,int> umpp;
+    for(int i=0;i<n;i++){
+        umpp[arr[i]]++;
+        if(umpp[arr[i]]>n/3 && find(findele.begin(), findele.end(), arr[i])==findele.end()){
+            findele.push_back(arr[i]);
+            cout<<arr[i];
+        }
+    }
+
 
 }
