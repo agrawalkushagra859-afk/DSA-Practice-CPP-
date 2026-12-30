@@ -481,4 +481,27 @@ int main(){
         cout << el2;
     }
 
+    //Three sum(find the triplet in a give array such that all the elements sum upto zero conditions are no repeating element in triplet and no repeating triplet)
+    
+    //Brute force(try all triplets by running 3 loops)
+    //TC=O(n*n*n)*log(no. of unique triplets)
+    set<vector<int>> sum3;
+    for(int i=0;i<n;i++){
+        for(int j=i+1;j<n;j++){
+            for(int k=j+1;k<n;k++){
+                if(arr[i]+arr[j]+arr[k]==0){
+                    vector<int> tempvector={arr[i],arr[j],arr[k]};
+                    sort(tempvector.begin(),tempvector.end());
+                    sum3.insert(tempvector);
+                }
+            }
+        }
+    }
+    for(auto it:sum3){
+        for (int num : it) {
+        cout << num << " ";
+    }
+    cout << endl;
+    }
+
 }
