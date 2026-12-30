@@ -505,6 +505,8 @@ int main(){
     }
 
     //Think arr[k]=-(arr[i]+arr[j]) and use hash to store arr[k] and iterate to find it
+    //TC=O(n*n)*log(number of unique triplet)
+    //SC=O(N)+O(no. of unique triplet)*2
     set<vector<int>> ANS;
     for(int i=0;i<n;i++){
         set <int> HASHSET;
