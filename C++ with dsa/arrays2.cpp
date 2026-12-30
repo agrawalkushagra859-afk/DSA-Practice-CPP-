@@ -504,18 +504,19 @@ int main(){
     cout << endl;
     }
 
-    //Think arr[k]=-(arr[i]+arr[k]) and use hash to store arr[k] and iterate to find it
+    //Think arr[k]=-(arr[i]+arr[j]) and use hash to store arr[k] and iterate to find it
     set<vector<int>> ANS;
     for(int i=0;i<n;i++){
         set <int> HASHSET;
-        for(int j=i+1;j<1;j++){
-            int third=-(arr[i],arr[j]);
+        for(int j=i+1;j<n;j++){
+            int third=-(arr[i]+arr[j]);
             if(HASHSET.find(third)!=HASHSET.end()){
-                vector<int> tempvector={arr[i],arr[j],arr[k]};
+                vector<int> tempvector={arr[i],arr[j],third};
                 sort(tempvector.begin(),tempvector.end());
                 ANS.insert(tempvector);    
             }
             HASHSET.insert(arr[j]);
         }
     }
+
 }
